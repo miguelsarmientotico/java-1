@@ -31,9 +31,4 @@ public class ISort{
 		}
 		return arr;
 	}
-	public static void imprimir(int[] a){
-		for(int i=0;i<a.length;i++)
-			System.out.print(a[i]+" ");
-		System.out.println();
-	}
 }
