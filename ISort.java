@@ -5,21 +5,15 @@ public class ISort{
 		Scanner sc= new Scanner(System.in);
 		while(sc.hasNext()){
 			int sizeArray=sc.nextInt();
-			System.out.println("size "+sizeArray);
 			int numArrays=sc.nextInt();
-			System.out.println("num "+numArrays);
 			for(int i=0;i<numArrays;i++){
 				int[] source=new int[sizeArray];
 				for(int j=0;j<sizeArray;j++){
 					int n=sc.nextInt();
-					System.out.println("n "+n);
 					source[j]=n;
 				}
-				imprimir(source);
 				long startTime=System.nanoTime();
-				System.out.println("tiempo inicial "+startTime);
 				int []target=sort(source);
-				imprimir(target);
 				long estimatedTime=System.nanoTime()-startTime;
 				System.out.println(sizeArray+" "+estimatedTime);
 			}	
