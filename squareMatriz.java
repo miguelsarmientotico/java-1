@@ -5,7 +5,7 @@ public class squareMatriz{
     while(sc.hasNext()){
       int nFilas=sc.nextInt();
       int nColumnas=sc.nextInt();
-      int [][]matriz=new int[nFilas][nColumnas]
+      int [][]matriz=new int[nFilas][nColumnas];
       for(int i=0;i<nFilas;i++)
         for(int j=0;j<nColumnas;j++)
           matriz[i][j]=sc.nextInt();
@@ -14,11 +14,15 @@ public class squareMatriz{
     matrixRpta=multMatrix(matriz1,matriz2);
   }
   public static int[][] multMatrix(int[][]a,int[][]b){
-    n=a.length;
+    int n=a.length;
     int [][]matrix=new int[n][n];
     for(int i=0;i<n;i++){
       for(int j=0;j<n;j++){
-        matrix[i][j]=0;
+        int c=0;
+        for(int k=0;k<n;k++){
+          c=c+a[i][k]*b[k][j];
+        }
+        matrix[i][j]=c;
       }
     }  
   } 
