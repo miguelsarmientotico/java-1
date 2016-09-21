@@ -12,6 +12,15 @@ public class squareMatriz{
     }
     int[][] matrixRpta;
     matrixRpta=multMatrix(matriz1,matriz2);
-  }  
+  }
+  public static int[][] multMatrix(int[][]a,int[][]b){
+    n=a.length;
+    int [][]matrix=new int[n][n];
+    for(int i=0;i<n;i++){
+      for(int j=0;j<n;j++){
+        matrix[i][j]=0;
+      }
+    }  
+  } 
   
 }
