@@ -23,15 +23,15 @@ public class squareMatrixStrassen{
 
 		//multiplyRecursive(a,b,matrixRpta);
 		//leerMatrices(matrixRpta);
-		leerMatrices(multiplyRecursive(a,b));
+		leerMatrices(multiplyStrassen(a,b));
 	}
 
-	public static void multiplyRecursive(int[][]a,int[][]b,int[][]c){
+	public static void multiplyStrassen(int[][]a,int[][]b,int[][]c){
 		c=new int[a.length][a.length];
-		c=multiplyRecursive(a,b);
+		c=multiplyStrassen(a,b);
 
 	}	  
-	public static int[][] multiplyRecursive(int[][] a,int[][] b){
+	public static int[][] multiplyStrassen(int[][] a,int[][] b){
 		int n=a.length;
 		int[][] c =new int[a.length][a.length];
 		if(n==1){
@@ -75,6 +75,25 @@ public class squareMatrixStrassen{
 			int[][]s8=sumresMatrices(b21,b22,1);
 			int[][]s9=sumresMatrices(a11,a21,-1);
 			int[][]s10=sumresMatrices(b11,b12,1);
+			int[][]p1=new int[m][m];
+			int[][]p2=new int[m][m];
+			int[][]p3=new int[m][m];
+			int[][]p4=new int[m][m];
+			int[][]p5=new int[m][m];
+			int[][]p6=new int[m][m];
+			int[][]p7=new int[m][m];
+			p1=multiplyStrassen(a11,s1);
+			p2=multiplyStrassen(a11,s1);
+			p3=multiplyStrassen(a11,s1);
+			p4=multiplyStrassen(a11,s1);
+			p5=multiplyStrassen(a11,s1);
+			p6=multiplyStrassen(a11,s1);
+			p7=multiplyStrassen(a11,s1);
+			int[][]c11=sumresMatrices(sumresMatrices(sumresMatrices(p5,p4,1),p2,-1),p6,1);
+			int[][]c12=sumresMatrices(p1,p2,1);
+			int[][]c21=sumresMatrices(p3,p4,1);
+			int[][]c22=sumresMatrices(sumresMatrices(sumresMatrices(p5,p1,1),p3,-1),p7,-1);
+			
 			return c; 
 		}				
 	}
