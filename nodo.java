@@ -5,7 +5,7 @@ public class nodo{
 		elem=null;
 		sgte=null;
 	}
-	public int[][] get(){
+	public int[][] getNodo(){
 		return elem;
 	}
 	public void add(int[][] a){
