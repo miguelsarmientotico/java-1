@@ -52,18 +52,12 @@ public class squareMatrixRecursive{
 			copybiarray(b21,b,m,0);
 			int[][] b22=new int[m][m];
 			copybiarray(b22,b,m,m);
-			int[][] c11=new int[m][m];
-			
-			int[][] c12=new int[m][m];
-			
-			int[][] c21=new int[m][m];
-			
-			int[][] c22=new int[m][m];
-			
-			//(destino,origen)
-			
-			copybiarray(a11,a,i,j);
-		}				
+			int[][] c11=sumaMatrices(multiplyRecursive(a11,b11),multiplyRecursive(a12,b21));			
+			int[][] c12=sumaMatrices(multiplyRecursive(a11,b12),multiplyRecursive(a12,b22));
+			int[][] c21=sumaMatrices(multiplyRecursive(a21,b11),multiplyRecursive(a22,b21));	
+			int[][] c22=sumaMatrices(multiplyRecursive(a21,b12),multiplyRecursive(a22,b22));	
+		}
+		return c;				
 	}
 	public static void copybiarray(int[][]des,int[][]org,int x,int y){
 		for(int i=0;i<des.length;i++){
@@ -78,7 +72,11 @@ public class squareMatrixRecursive{
 		}
 	}
 	public static int[][] sumaMatrices(int[][]a,int[][]b){
-
+		int [][] c=new int[a.length][a.length];
+		for(int i=0;i<a.length;i++)
+			for(int j=0;j<a.length;j++)
+				c[i][j]=a[i][j]+b[i][j];
+		return c;
 	}
 }
 
