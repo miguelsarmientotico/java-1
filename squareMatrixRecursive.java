@@ -33,8 +33,28 @@ public class squareMatrixRecursive{
 		int n=a.length;
 		int[][] c =new int[a.length][a.length];
 		if(n==1)
-			c[1][1]=a[1][1]*b[1][1];
-					
+			c[0][0]=a[0][0]*b[0][0];
+		else{
+			int m=a.length/2;
+			int[][] a11=new int[m][m];
+			int[][] a12=new int[m][m];
+			int[][] a21=new int[m][m];
+			int[][] a22=new int[m][m];
+			int[][] b11=new int[m][m];
+			int[][] b12=new int[m][m];
+			int[][] b21=new int[m][m];
+			int[][] b22=new int[m][m];
+			int[][] c11=new int[m][m];
+			int[][] c12=new int[m][m];
+			int[][] c21=new int[m][m];
+			int[][] c22=new int[m][m];
+			arraycopy(a,0,a11,)
+		}				
+	}
+	public void copybiarray(int[][]a,int[][]b){
+		for(int i=0;i<a.length;i++){
+			System.arraycopy(a[i],0,b[i],0,a[0].length);
+		}
 	}
 	public static void leerMatrices(int[][] a){
 		for(int i=0;i<a.length;i++){
@@ -44,4 +64,4 @@ public class squareMatrixRecursive{
 		}
 	}
 }
-
+i
