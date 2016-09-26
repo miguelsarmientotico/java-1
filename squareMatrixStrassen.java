@@ -40,6 +40,41 @@ public class squareMatrixStrassen{
 			//System.out.println(c[0][0]);
 		}
 		else{
+			int m=a.length/2;
+			int[][] a11=new int[m][m];
+			copybiarray(a11,a,0,0);
+			leerMatrices(a11);			
+			int[][] a12=new int[m][m];
+			copybiarray(a12,a,0,m);
+			leerMatrices(a12);
+			int[][] a21=new int[m][m];
+			copybiarray(a21,a,m,0);
+			leerMatrices(a21);
+			int[][] a22=new int[m][m];
+			copybiarray(a22,a,m,m);	
+			leerMatrices(a22);	
+			int[][] b11=new int[m][m];
+			copybiarray(b11,b,0,0);	
+			leerMatrices(b11);
+			int[][] b12=new int[m][m];
+			copybiarray(b12,b,0,m);
+			leerMatrices(b12);
+			int[][] b21=new int[m][m];
+			copybiarray(b21,b,m,0);
+			leerMatrices(b21);
+			int[][] b22=new int[m][m];
+			copybiarray(b22,b,m,m);
+			leerMatrices(b22);
+			int[][]s1=sumresMatrices(b12,b22,-1);
+			int[][]s2=sumresMatrices(a11,a12,1);
+			int[][]s3=sumresMatrices(a21,a22,1);
+			int[][]s4=sumresMatrices(b21,b11,-1);
+			int[][]s5=sumresMatrices(a11,a22,1);
+			int[][]s6=sumresMatrices(b11,b22,1);
+			int[][]s7=sumresMatrices(a12,a22,-1);
+			int[][]s8=sumresMatrices(b21,b22,1);
+			int[][]s9=sumresMatrices(a11,a21,-1);
+			int[][]s10=sumresMatrices(b11,b12,1);
 			return c; 
 		}				
 	}
@@ -61,11 +96,11 @@ public class squareMatrixStrassen{
 		}
 		System.out.println("+++++++++++++++++++++++++++++");
 	}
-	public static int[][] sumaMatrices(int[][]a,int[][]b){
+	public static int[][] sumresMatrices(int[][]a,int[][]b,int t){
 		int [][] c=new int[a.length][a.length];
 		for(int i=0;i<a.length;i++)
 			for(int j=0;j<a[0].length;j++)
-				c[i][j]=a[i][j]+b[i][j];
+				c[i][j]=a[i][j]+t*b[i][j];
 		return c;
 	}
 }
