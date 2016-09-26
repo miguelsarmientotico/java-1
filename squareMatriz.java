@@ -13,7 +13,10 @@ public class squareMatriz{
 			nuevo.add(matriz);
 		}
 		int[][] matrixRpta;
-		//matrixRpta=multMatrix(nuevo);
+			
+		leerMatrices(nuevo.remove());
+		leerMatrices(nuevo.remove());
+		//matrixRpta=multMatrix(nuevo.remove(),nuevo.remove());
 	}
 
 	public static int[][] multMatrix(int[][]a,int[][]b){
@@ -28,7 +31,13 @@ public class squareMatriz{
 				matrix[i][j]=c;
 			}
 		}
-		  
-	} 
-	public void l
+		return matrix;
+	}	  
+	public static void leerMatrices(int[][] a){
+		for(int i=0;i<a.length;i++){
+			for(int j=0;j<a[0].length;j++)
+				System.out.print(a[i][j]+" \t");
+			System.out.println();
+		}
+	}
 }
