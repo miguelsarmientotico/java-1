@@ -37,23 +37,37 @@ public class squareMatrixRecursive{
 		else{
 			int m=a.length/2;
 			int[][] a11=new int[m][m];
+			copybiarray(a11,a,0,0);			
 			int[][] a12=new int[m][m];
+			copybiarray(a12,a,0,m);
 			int[][] a21=new int[m][m];
+			copybiarray(a21,a,m,0);
 			int[][] a22=new int[m][m];
+			copybiarray(a22,a,m,m);	
 			int[][] b11=new int[m][m];
+			copybiarray(b11,b,0,0);	
 			int[][] b12=new int[m][m];
+			copybiarray(b12,b,0,m);
 			int[][] b21=new int[m][m];
+			copybiarray(b21,b,m,0);
 			int[][] b22=new int[m][m];
+			copybiarray(b22,b,m,m);
 			int[][] c11=new int[m][m];
+			
 			int[][] c12=new int[m][m];
+			
 			int[][] c21=new int[m][m];
+			
 			int[][] c22=new int[m][m];
-			arraycopy(a,0,a11,)
+			
+			//(destino,origen)
+			
+			copybiarray(a11,a,i,j);
 		}				
 	}
-	public void copybiarray(int[][]a,int[][]b){
-		for(int i=0;i<a.length;i++){
-			System.arraycopy(a[i],0,b[i],0,a[0].length);
+	public static void copybiarray(int[][]des,int[][]org,int x,int y){
+		for(int i=0;i<des.length;i++){
+			System.arraycopy(org[i+x],y,des[i],0,des[0].length);
 		}
 	}
 	public static void leerMatrices(int[][] a){
@@ -63,5 +77,8 @@ public class squareMatrixRecursive{
 			System.out.println();
 		}
 	}
+	public static int[][] sumaMatrices(int[][]a,int[][]b){
+
+	}
 }
-i
+
