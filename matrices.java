@@ -4,21 +4,19 @@ public class matrices{
 		matrices=null;
 	}
 	public void add(int a[][]){
-		nodo aux=matrices;
+		nodo aux=new nodo();
 		aux.add(a);
-		aux=aux.sgte;
+		aux.sgte=matrices;
+		matrices=aux;
 	}
 	public int[][] remove(){
 		nodo aux=matrices;
-		int[][] a ;
-		if(aux!=null&&aux.sgte==null){
-			a=aux.get;
-			matrices=null;	
+		int[][] a ={{1,2,3},{1,2,3}};
+		if(aux!=null){
+			a=aux.getNodo();
+			aux=aux.sgte;
+			matrices=aux;	
 		}
-
-		for(aux=matrices;(aux.sgte).sgte!=null;aux=aux.sgte){	
-			a=(aux.sgte).get;
-			aux.sgte=null;
-		}
+		return a;
 	}
 }
