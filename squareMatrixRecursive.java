@@ -12,7 +12,7 @@ public class squareMatrixRecursive{
 					matriz[i][j]=sc.nextInt();
 			nuevo.add(matriz);
 		}
-		int[][] matrixRpta;
+		int[][] matrixRpta=null;
 		int[][] a=nuevo.remove();
 		int[][] b=nuevo.remove();
 		leerMatrices(a);
@@ -20,14 +20,18 @@ public class squareMatrixRecursive{
 		leerMatrices(b);
 		System.out.println("··························");
 		System.out.println("··························");
-		matrixRpta=multMatrix(a,b);
+		multMatrixRecursive(a,b,matrixRpta);
 		leerMatrices(matrixRpta);
 	}
 
-	public static int[][] multMatrix(int[][]a,int[][]b){
-		return null;
+	public static void multiplyRecursive(int[][]a,int[][]b,int[][]c){
+		c=new int[a.length][a[0].length];
+		c=multiplyRecursive(a,b);
 
 	}	  
+	public static int[][] multiplyRecursive(int[][] a,int[][] b){
+				
+	}
 	public static void leerMatrices(int[][] a){
 		for(int i=0;i<a.length;i++){
 			for(int j=0;j<a[0].length;j++)
