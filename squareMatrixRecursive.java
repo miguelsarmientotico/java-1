@@ -30,7 +30,11 @@ public class squareMatrixRecursive{
 
 	}	  
 	public static int[][] multiplyRecursive(int[][] a,int[][] b){
-				
+		int n=a.length;
+		int[][] c =new int[a.length][a.length];
+		if(n==1)
+			c[1][1]=a[1][1]*b[1][1];
+					
 	}
 	public static void leerMatrices(int[][] a){
 		for(int i=0;i<a.length;i++){
