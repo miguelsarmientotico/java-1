@@ -10,6 +10,7 @@ public class squareMatriz{
 			int [][]matriz=new int[nFilas][nColumnas];
 			int aux=0;
 			while(aux<repetitions){
+				matriz=new int[nFilas][nColumnas];
 				for(int i=0;i<nFilas;i++)
 					for(int j=0;j<nColumnas;j++)
 						matriz[i][j]=sc.nextInt();
