@@ -15,13 +15,16 @@ public class squareMatriz{
 		int[][] matrixRpta;
 		int[][] a=nuevo.remove();
 		int[][] b=nuevo.remove();
-		leerMatrices(a);
-		System.out.println("··························");
-		leerMatrices(b);
-		System.out.println("··························");
-		System.out.println("··························");
+		//leerMatrices(a);
+		//System.out.println("··························");
+		//leerMatrices(b);
+		//System.out.println("··························");
+		//System.out.println("··························");
+		long startTime = System.nanoTime();
 		matrixRpta=multMatrix(a,b);
-		leerMatrices(matrixRpta);
+		long estimatedTime = System.nanoTime() - startTime;
+		//leerMatrices(matrixRpta);
+		System.out.println(matrixRpta.length+"\t"+estimatedTime);
 	}
 
 	public static int[][] multMatrix(int[][]a,int[][]b){
