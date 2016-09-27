@@ -12,18 +12,19 @@ public class squareMatrixRecursive{
 					matriz[i][j]=sc.nextInt();
 			nuevo.add(matriz);
 		}
-		int[][] matrixRpta=null;
+		int[][] matrixRpta;
 		int[][] a=nuevo.remove();
 		int[][] b=nuevo.remove();
-		leerMatrices(a);
-		System.out.println("··························");
-		leerMatrices(b);
-		System.out.println("··························");
-		System.out.println("··························");
-		
-		//multiplyRecursive(a,b,matrixRpta);
+		//leerMatrices(a);
+		//System.out.println("··························");
+		//leerMatrices(b);
+		//System.out.println("··························");
+		//System.out.println("··························");
+		long startTime = System.nanoTime();
+		matrixRpta=multiplyRecursive(a,b);
+		long estimatedTime = System.nanoTime() - startTime;
 		//leerMatrices(matrixRpta);
-		leerMatrices(multiplyRecursive(a,b));
+		System.out.println(matrixRpta.length+"\t"+estimatedTime);
 	}
 
 	public static void multiplyRecursive(int[][]a,int[][]b,int[][]c){
@@ -43,36 +44,36 @@ public class squareMatrixRecursive{
 			int m=a.length/2;
 			int[][] a11=new int[m][m];
 			copybiarray(a11,a,0,0);
-			leerMatrices(a11);			
+			//leerMatrices(a11);			
 			int[][] a12=new int[m][m];
 			copybiarray(a12,a,0,m);
-			leerMatrices(a12);
+			//leerMatrices(a12);
 			int[][] a21=new int[m][m];
 			copybiarray(a21,a,m,0);
-			leerMatrices(a21);
+			//leerMatrices(a21);
 			int[][] a22=new int[m][m];
 			copybiarray(a22,a,m,m);	
-			leerMatrices(a22);	
+			//leerMatrices(a22);	
 			int[][] b11=new int[m][m];
 			copybiarray(b11,b,0,0);	
-			leerMatrices(b11);
+			//leerMatrices(b11);
 			int[][] b12=new int[m][m];
 			copybiarray(b12,b,0,m);
-			leerMatrices(b12);
+			//leerMatrices(b12);
 			int[][] b21=new int[m][m];
 			copybiarray(b21,b,m,0);
-			leerMatrices(b21);
+			//leerMatrices(b21);
 			int[][] b22=new int[m][m];
 			copybiarray(b22,b,m,m);
-			leerMatrices(b22);
+			//leerMatrices(b22);
 			int[][] c11=sumaMatrices(multiplyRecursive(a11,b11),multiplyRecursive(a12,b21));
-			leerMatrices(c11);			
+			//leerMatrices(c11);			
 			int[][] c12=sumaMatrices(multiplyRecursive(a11,b12),multiplyRecursive(a12,b22));
-			leerMatrices(c12);
+			//leerMatrices(c12);
 			int[][] c21=sumaMatrices(multiplyRecursive(a21,b11),multiplyRecursive(a22,b21));
-			leerMatrices(c21);
+			//leerMatrices(c21);
 			int[][] c22=sumaMatrices(multiplyRecursive(a21,b12),multiplyRecursive(a22,b22));
-			leerMatrices(c22);
+			//leerMatrices(c22);
 			juntar(c,c11,0,0);
 			juntar(c,c12,0,c.length/2);
 			juntar(c,c21,c.length/2,0);
