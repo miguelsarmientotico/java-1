@@ -6,26 +6,36 @@ public class squareMatrixStrassen{
 		while(sc.hasNext()){
 			int nFilas=sc.nextInt();
 			int nColumnas=sc.nextInt();
+			int repetitions=sc.nextInt();
 			int [][]matriz=new int[nFilas][nColumnas];
-			for(int i=0;i<nFilas;i++)
-				for(int j=0;j<nColumnas;j++)
-					matriz[i][j]=sc.nextInt();
-			nuevo.add(matriz);
+			int aux=0;
+			while(aux<repetitions){
+				matriz=new int[nFilas][nColumnas];
+				for(int i=0;i<nFilas;i++)
+					for(int j=0;j<nColumnas;j++)
+						matriz[i][j]=sc.nextInt();
+				nuevo.add(matriz);
+				aux++;
+			}
+			aux=0;
+			while(aux<repetitions/2){
+				int[][] matrixRpta;
+				int[][] a=nuevo.remove();
+				int[][] b=nuevo.remove();
+				//leerMatrices(a);
+				//System.out.println("··························");
+				//leerMatrices(b);
+				//System.out.println("··························");
+				//System.out.println("··························");
+				long startTime = System.nanoTime();
+				matrixRpta=multiplyStrassen(a,b);
+				long estimatedTime = System.nanoTime() - startTime;
+				//leerMatrices(matrixRpta);
+				System.out.println(matrixRpta.length+"\t"+estimatedTime);
+				aux++;	
+			}	
 		}
-		int[][] matrixRpta;
-		int[][] a=nuevo.remove();
-		int[][] b=nuevo.remove();
-		//leerMatrices(a);
-		//System.out.println("··························");
-		//leerMatrices(b);
-		//System.out.println("··························");
-		//System.out.println("··························");
-		//multiplyRecursive(a,b,matrixRpta);
-		long startTime = System.nanoTime();
-		matrixRpta=multiplyStrassen(a,b);
-		long estimatedTime = System.nanoTime() - startTime;
-		System.out.println(matrixRpta.length+"\t"+estimatedTime);
-		//leerMatrices(matrixRpta);
+
 	}
 
 	public static void multiplyStrassen(int[][]a,int[][]b,int[][]c){
