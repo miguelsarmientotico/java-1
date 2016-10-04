@@ -19,11 +19,11 @@ public class BinarySearch{
 		if(der==izq)
 			return -1;
 		if(buscado>arr[p]){
-				return Math.max(-1,searchBin(arr,buscado,p+1,der));
+				return searchBin(arr,buscado,p+1,der);
 		}
 		else
 			if(izq!=p)
-				return Math.max(-1,searchBin(arr,buscado,izq,p-1));
+				return searchBin(arr,buscado,izq,p-1);
 			else
 				return -1;
 	}
