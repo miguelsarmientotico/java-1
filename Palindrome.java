@@ -5,6 +5,15 @@ public class Palindrome{
 		System.out.println(esPalindrome(arr));
 	}
 	public static boolean esPalindrome(int[] arr){
-		return false;	
+		int izq=0;
+		int der=arr.length-1;
+		while((izq<der)&&(arr[izq]==arr[der])){
+			izq=izq+1;
+			der=der-1;
+		}
+		if(izq>=der)
+			return true;
+		else
+			return false;
 	}
 }
