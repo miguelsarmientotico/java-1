@@ -1,6 +1,6 @@
 import java.util.*;
 public class BinarySearch{
-	public static void main(Strings []args){
+	public static void main(String []args){
 		Scanner sc=new Scanner(System.in);
 		int []arr={1,2,3,4,5,6,7};
 		int numBuscado=sc.nextInt();
@@ -16,12 +16,15 @@ public class BinarySearch{
 		int p=(izq+der)/2;
 		if(buscado==arr[p])
 			return p;
-		if((der-izq)==0)
+		if(der==izq)
 			return -1;
 		if(buscado>arr[p]){
-			return searchBin(arr,buscado,p,der);
+				return Math.max(-1,searchBin(arr,buscado,p+1,der));
 		}
 		else
-			return searchBin(arr,buscado,izq,p-1);
+			if(izq!=p)
+				return Math.max(-1,searchBin(arr,buscado,izq,p-1));
+			else
+				return -1;
 	}
 }
